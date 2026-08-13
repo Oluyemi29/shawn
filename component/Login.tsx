@@ -1,4 +1,5 @@
 "use client";
+import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 
 type formData = {
@@ -7,6 +8,7 @@ type formData = {
 };
 
 const Login = () => {
+  const router = useRouter();
   const [formData, setFormdata] = useState<formData>({
     email: "",
     password: "",
@@ -42,7 +44,8 @@ const Login = () => {
       const response = await request.json();
       if (response.success) {
         console.log(response);
-        console.log("Login Successfully");
+        alert("Login Successfully");
+        return router.push("/alluser");
       } else {
         setError(response.message);
       }

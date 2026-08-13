@@ -37,10 +37,11 @@ export async function POST(req: Request) {
   const cookieStore = await cookies();
 
   cookieStore.set("token", token, {
-    expires: 1000 * 60 * 60 * 24 * 7,
+    maxAge: 60 * 60 * 24 * 7,
     sameSite: "lax",
     secure: false,
     path: "/",
+    httpOnly: true,
   });
 
   const { _password, ...others } = user;

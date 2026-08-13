@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { redirect } from "next/navigation";
+import { redirect, useRouter } from "next/navigation";
 import React, { useState } from "react";
 
 type formData = {
@@ -9,6 +9,7 @@ type formData = {
   password: string;
 };
 export default function Home() {
+  const router = useRouter();
   const [formData, setFormdata] = useState<formData>({
     email: "",
     password: "",
@@ -45,9 +46,8 @@ export default function Home() {
       });
       const response = await request.json();
       if (response.success) {
-        console.log("Register Success");
         alert("Register Successfully");
-        return redirect("/login");
+        return router.push("/login");
       } else {
         setError(response.message);
       }
@@ -62,7 +62,7 @@ export default function Home() {
   return (
     <div className="w-full flex flex-row justify-center items-center p-5">
       <div className="md:w-1/3 w-full text-center flex flex-col gap-5 my-20">
-      <p className="text-xl font-bold">WELCOME TO REGISTER PAGE</p>
+        <p className="text-xl font-bold">WELCOME TO REGISTER PAGE</p>
         <input
           type="text"
           placeholder="Username"
