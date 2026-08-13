@@ -39,7 +39,7 @@ export async function POST(req: Request) {
   cookieStore.set("token", token, {
     maxAge: 60 * 60 * 24 * 7,
     sameSite: "lax",
-    secure: false,
+    secure: true,
     path: "/",
     httpOnly: true,
   });
