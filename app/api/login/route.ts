@@ -1,6 +1,5 @@
 import ConnectDB from "@/connect/connectDB";
 import User from "@/model/userSchema";
-import { NextApiRequest } from "next";
 import { NextResponse } from "next/server";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
